@@ -409,6 +409,7 @@ public static class Gte
     private static void PushPrecise(double x, double y, long zAcc, int nx, int ny)
     {
         var z = zAcc * (1.0 / 4096.0);
+        if (Pgxp.Pgxp.Weld && z > H / 2.0) Pgxp.PgxpWeld.Apply(ref x, ref y, ref z, TransformSerial);
         var w = Math.Max(z, H / 2.0);
         var hDivSz = H / w;
 
